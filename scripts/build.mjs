@@ -22,15 +22,18 @@ async function walk(dir) {
 if (target === 'mobile') {
   await cp('mobile/icons', `${out}/icons`, { recursive: true });
   await cp('mobile/manifest.webmanifest', `${out}/manifest.webmanifest`);
+  await cp('mobile/app.css', `${out}/app.css`);
+  await cp('mobile/app.js', `${out}/app.js`);
   const file = `${out}/index.html`;
   let html = await readFile(file, 'utf8');
-  html = html.replace('</head>', `<link rel="manifest" href="manifest.webmanifest">
+  html = html.replace('</head>', `<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="theme-color" content="#0a0910">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>`);
-  html = html.replace('</body>', `<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>\n</body>`);
+  html = html.replace('</body>', `<script src="app.js"></script>\n<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>\n</body>`);
   await writeFile(file, html);
 
   // Le nom du cache change à chaque modification des fichiers

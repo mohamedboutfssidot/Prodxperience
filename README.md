@@ -25,9 +25,11 @@ sur le même dépôt, avec les mêmes noms que ci-dessus :
 
 ## Web et mobile
 
-Les deux versions partagent le même code, qui s'adapte à la largeur de l'écran.
-La version mobile ajoute l'installation sur l'écran d'accueil (PWA) et un cache
-hors ligne. Ce n'est pas une application native.
+Le code de base est commun. La version mobile ajoute `mobile/app.css` et `mobile/app.js`,
+une coque d'application pour téléphone (écran de 860 px de large au plus) :
+barre du haut, 5 onglets (Home, Following, Shop, Cart, Me), live en plein écran,
+balayage vertical entre les lives et chat en panneau. Elle est installable (PWA).
+Ce n'est pas une application native.
 
 ## Organisation
 
