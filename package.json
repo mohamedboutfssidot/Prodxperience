@@ -1,0 +1,16 @@
+{
+  "name": "prodxperience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototype de live shopping (web et mobile)",
+  "scripts": {
+    "build:web": "node scripts/build.mjs web",
+    "build:mobile": "node scripts/build.mjs mobile",
+    "build": "npm run build:web && npm run build:mobile",
+    "dev:web": "npm run build:web && wrangler dev -c wrangler.web.jsonc",
+    "dev:mobile": "npm run build:mobile && wrangler dev -c wrangler.mobile.jsonc --port 8788",
+    "deploy:web": "npm run build:web && wrangler deploy -c wrangler.web.jsonc",
+    "deploy:mobile": "npm run build:mobile && wrangler deploy -c wrangler.mobile.jsonc"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

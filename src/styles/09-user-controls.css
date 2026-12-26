@@ -1,0 +1,4 @@
+/* user controls */
+#app{zoom:var(--zs,1)}body.dense .grid{gap:10px}body.dense .card{padding:12px}body.dense .sec{margin-top:22px}body.dense main{padding-top:14px}
+.ctlp{position:fixed;top:68px;right:16px;width:min(300px,calc(100vw - 32px));z-index:45;background:var(--sf);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:16px;display:none;flex-direction:column;gap:14px}.ctlp.on{display:flex;animation:in2 .3s var(--e)}
+.ctlp .r{display:flex;align-items:center;gap:10px;justify-content:space-between}.sw2{width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;transition:transform .2s var(--e)}.sw2:hover{transform:scale(1.15)}.sw2.on{outline:3px solid var(--tx);outline-offset:2px}

@@ -1,0 +1,13 @@
+/* live dock v7 */
+.ov-l>div{transition:opacity .35s var(--e),transform .4s var(--e),visibility .35s}
+#player.x-host .ov-host{transform:translateX(-26px)}#player.x-chat .ov-chat{transform:translateX(-18px)}#player.x-prod .ov-prod{transform:translateY(26px)}#player.x-rail .ov-rail{transform:translateX(26px)}
+.ov-prod{bottom:76px}.ov-chat{bottom:232px}#player.x-prod .ov-chat{bottom:84px}@media(max-width:760px){.ov-chat{bottom:268px}#player.x-prod .ov-chat{bottom:84px}}
+.dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(18,14,32,.62);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.35);animation:dockin .6s var(--e);transition:opacity .3s}@keyframes dockin{from{opacity:0;transform:translate(-50%,24px) scale(.9)}}
+.dkb{position:relative;width:46px;height:46px;border:0;border-radius:16px;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s var(--e),box-shadow .25s}.dkb:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}.dkb:active{transform:scale(.9)}.dkb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dkb[aria-pressed="true"]{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--live)));box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 50%,transparent)}
+.dkn{display:none;position:absolute;top:3px;right:3px;min-width:16px;height:16px;border-radius:8px;background:var(--live);color:#fff;font-size:10px;line-height:16px;font-weight:700;font-style:normal;text-align:center;padding:0 4px}.dkn.on{display:block;animation:bp .4s var(--e)}.dkn.dot{display:block;min-width:10px;height:10px;top:6px;right:6px;padding:0;animation:lp 1.6s infinite}
+#player.x-clean .dock{opacity:.4}#player.x-clean .dock:hover{opacity:1}
+.player.lv::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--ac) 55%,transparent),transparent 30%,color-mix(in srgb,var(--live) 40%,transparent) 55%,transparent 80%,color-mix(in srgb,var(--ac) 55%,transparent));filter:blur(70px);opacity:.5;animation:spn 30s linear infinite;pointer-events:none}
+.player.lv>.col .av{box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 60px color-mix(in srgb,var(--live) 50%,transparent);animation:breath 3s ease-in-out infinite}@keyframes breath{50%{transform:scale(1.05)}}
+.chap button:hover{border-color:var(--ac);color:var(--tx)}
+@media(min-width:761px){.ov-chat{left:auto;right:64px;width:min(300px,42%);bottom:232px}#player.x-prod .ov-chat{bottom:84px}}

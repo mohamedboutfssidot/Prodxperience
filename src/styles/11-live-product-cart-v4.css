@@ -1,0 +1,11 @@
+/* live, product, cart v4 */
+.ptabs{padding:6px;gap:4px;background:var(--sf2);border-bottom:0;border-radius:24px 24px 0 0;position:sticky;top:0;z-index:2}.ptabs button{border-radius:16px;border-bottom:0!important;min-height:44px;flex:1 1 0;gap:7px;transition:flex .35s var(--e),background .25s,color .25s}.ptabs button[aria-selected="true"]{background:var(--sf);color:var(--ac);flex:2.2;box-shadow:0 2px 10px rgba(0,0,0,.12)}.ptabs button:not([aria-selected="true"]) .lbl{display:none}.ptabs button .i{width:20px;height:20px}
+.cnt{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;background:var(--live);color:#fff;padding:0 5px}
+.rb[aria-label]:hover::after{content:attr(aria-label);position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(18,14,32,.92);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:10px;pointer-events:none}
+.trust2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trust2 span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mut);padding:10px 4px;border-radius:14px;background:var(--sf2);text-align:center}.trust2 .i{color:var(--ok);width:20px;height:20px}
+.buy{border-radius:24px;box-shadow:var(--sh)}.buy .price{font-family:var(--fd);font-size:34px!important}
+.stp .d.on{background:linear-gradient(135deg,var(--ac),var(--live));color:#fff}.stp .ln{background:linear-gradient(90deg,var(--ac),var(--bd))}
+.bar i{position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-100%);animation:shm 2s linear infinite}@keyframes shm{to{transform:translateX(100%)}}
+.qty{border-radius:16px;background:var(--sf2);border-color:transparent}.qty button:hover{background:var(--sf)}.qty button:active{transform:scale(.88)}
+.split[style*="380px"]>:last-child{position:sticky;top:84px;align-self:start}@media(max-width:1000px){.split[style*="380px"]>:last-child{position:static}}
+body.iconly .btn:not(.lg):not(.w):not(.pri):has(svg) .lbl{display:none}body.iconly .btn:not(.lg):not(.w):not(.pri):has(svg){padding-left:11px;padding-right:11px}

@@ -1,0 +1,5 @@
+/* fixed layout v9 */
+.player.lv{aspect-ratio:4/3;max-height:84vh}body.theater .player.lv{aspect-ratio:16/10}
+#ctl,#ico,#thm,#thr{display:none!important}.dock,.mbtn,.mpop{display:none!important}.fsb{display:grid!important}
+.ov-prod{bottom:12px}#player:not(.x-prod) .pbar{bottom:160px}
+@media(max-width:760px){#player:not(.x-prod) .pbar{display:flex!important;flex-direction:row;flex-wrap:wrap;bottom:196px}}

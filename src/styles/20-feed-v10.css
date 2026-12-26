@@ -1,0 +1,5 @@
+/* feed v10.1 */
+.lf{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.lc2v{aspect-ratio:4/5}.lc2.f{grid-column:span 2;grid-row:auto}.lc2.f .lc2v{flex:1;aspect-ratio:auto;min-height:0}
+@media(max-width:1100px){.lf{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.lf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lc2.f .lc2v{flex:none;aspect-ratio:4/3}}
+#player.lv:not(.x-prod) .pbar,#player.lv .pbar{display:none!important}
+[data-a="cr"] .cover{overflow:visible}[data-a="cr"] .av{position:relative;z-index:2}[data-a="cr"] .cover::after{border-radius:inherit;pointer-events:none}body:has(.mbuy) .mini{bottom:164px}.mlv{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--live);white-space:nowrap}

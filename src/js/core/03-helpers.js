@@ -1,0 +1,22 @@
+/* ---------- helpers ---------- */
+const toast=(m,u)=>{const t=$(`#toast`);t.innerHTML=ic(`check`,16)+`<span></span>`;t.lastChild.textContent=m;if(u){const b=document.createElement(`button`);b.className=`ut`;b.textContent=`Undo`;b.onclick=()=>{u();render();t.classList.remove(`on`)};t.append(b)}t.classList.add(`on`);clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove(`on`),u?5000:2400)};
+const note=(ty,t,g)=>{if(S.set.n[ty]===0)return;S.N.unshift({t,ty,u:1,g})};
+const trk=k=>{S.tr[k]++};
+const city=()=>CITIES[S.set.city],dealOn=()=>S.page===`live`&&LV[S.lv].dealEnd>Date.now();
+const kp=k=>{const[a,b,c,d]=k.split(`:`).map(Number);return{id:a,col:b,sz:c,d,p:P[a],pr:Math.round(P[a].p*SZ[c][2]*(d?1-d/100:1)*100)/100}};
+const cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0),sub$=()=>Object.entries(S.cart).reduce((a,[k,q])=>a+kp(k).pr*q,0),inCart=id=>Object.entries(S.cart).reduce((a,[k,q])=>a+(kp(k).id===id?q:0),0);
+const ship$=s=>s>=75||!s?0:6.99,tax$=s=>Math.round(s*city()[2])/100,tot$=()=>{const s=sub$()-disc$();return Math.round((s+ship$(s)+tax$(s))*100)/100};
+const isLive=id=>LV.some(l=>l.p.includes(id)),chk=p=>{if(S.al[p.id]&&p.p<=S.al[p.id]){note(`prix`,`Price alert: ${p.n} is now ${usd(p.p)}`,`product:${p.id}`);delete S.al[p.id]}};
+const stars=r=>`<span class="star">${ic(`star`,14,`currentColor`)}</span> ${r}`;
+const stk=p=>p.src===MP?(p.s>0?`<span style="color:${p.s<5?`var(--warn)`:`var(--ok)`}">${p.s<5?`Only ${p.s} left in stock`:`In stock`}</span>`:`<span style="color:var(--bad)">Out of stock</span>`):`<span class="mut">Availability confirmed by ${p.src}</span>`;
+const srcb=p=>p.src===MP?`<span class="badge m">Marketplace</span>`:`<span class="badge">${p.src}</span>`;
+const vendor=p=>p.sl!==undefined?SELL[p.sl].n:(p.shop||p.src);
+const dm=(p,z=1)=>{const c=S.set.units===`cm`?2.54:1,f=v=>S.set.units===`cm`?Math.round(v*z*c):Math.round(v*z*10)/10;return `${f(p.w)} × ${f(p.d)} × ${f(p.h)} ${S.set.units}`};
+const eta=p=>{const st=p.sl!==undefined?SELL[p.sl].st:null,d=st===city()[1]?[2,3]:[4,6],f=n=>{let t=new Date(),k=0;while(k<n){t.setDate(t.getDate()+1);if(t.getDay()%6)k++}return t.toLocaleDateString(`en-US`,{weekday:`short`,month:`short`,day:`numeric`})};return `${f(d[0])} – ${f(d[1])}`};
+const faq=p=>[[`What are the dimensions?`,`${dm(p)} (W × D × H).`],[`What are the key features?`,p.sp+`.`],[`How does shipping and payment work?`,p.src===MP?`Pay by card or in 4 installments. Free shipping on orders over $75, 30-day returns.`:`You check out with ${p.src}, under its own terms.`]];
+const inCat=p=>(S.cat===`All`||p.cat===S.cat)&&(!S.sub||p.sub===S.sub),liveCat=l=>S.cat===`All`||l.p.some(id=>P[id].cat===S.cat);
+const MKP=()=>P.filter(p=>p.src===MP);
+const crumb=t=>`<div class="row" style="margin-bottom:16px"><button class="btn" data-a="back">${ic(`back`,16)}Back</button><span class="mut sm">${t}</span></div>`;
+const sh=(t,r)=>`<div class="sh"><h2>${t}</h2>${r||``}</div>`;
+const more=(pg,t)=>`<button class="lnk" data-a="go" data-i="${pg}">${t||`See all`}${ic(`right`,16)}</button>`;
+const catBar=(withSub)=>`<div class="pills" style="margin-bottom:${withSub&&S.cat!==`All`?8:16}px"><button class="pill ${S.cat===`All`?`on`:``}" data-a="cat" data-i="All">All</button>${CAT.map(c=>`<button class="pill ${S.cat===c.k?`on`:``}" data-a="cat" data-i="${c.k}">${ic(c.ic,16)}${c.k}</button>`).join(``)}</div>${withSub&&S.cat!==`All`?`<div class="pills" style="margin-bottom:16px">${CAT.find(c=>c.k===S.cat).sub.map(s=>`<button class="pill ${S.sub===s?`on`:``}" data-a="sub" data-i="${s}">${s}</button>`).join(``)}</div>`:``}`;

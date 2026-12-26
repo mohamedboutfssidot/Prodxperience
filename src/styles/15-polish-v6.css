@@ -1,0 +1,5 @@
+/* polish v6 */
+@media(max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:22px!important}.hfl>*:nth-child(n+2){display:none}.hfl>*{animation:none;margin-left:0!important}}
+.ov-top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ov-top::-webkit-scrollbar{display:none}.ov-top>*{flex:none;white-space:nowrap}
+.ov-chat{bottom:156px}.ov-prod .glass .row,.ov-prod .glass>div:last-child{flex-wrap:wrap}.ov-prod .glass .btn{min-width:0}
+@media(max-width:760px){.player.lv{height:clamp(480px,calc(100svh - 250px),700px)!important}.ov-prod .glass [style*="nowrap"],.ov-prod .glass .row{flex-wrap:wrap!important}.ov-prod .glass .btn.wh{flex:1 1 100%!important;white-space:nowrap}.ov-chat{bottom:190px}.ov-host{max-height:none!important}}

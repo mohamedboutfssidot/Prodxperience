@@ -1,0 +1,6 @@
+{
+  // Déploiement de la version mobile (Cloudflare Workers, fichiers statiques)
+  "name": "prodxperience-mobile",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist/mobile" }
+}

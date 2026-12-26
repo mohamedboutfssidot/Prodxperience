@@ -1,0 +1,12 @@
+/* controls */
+input,select{font:inherit;padding:9px 12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:8px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--lk);box-shadow:0 0 0 3px color-mix(in srgb,var(--lk) 22%,transparent)}
+.btn{font:inherit;font-weight:500;display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:8px 14px;border-radius:99px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;text-decoration:none}
+.btn:hover{border-color:var(--tx)}.btn:active{transform:scale(.97)}.btn.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}.btn.pri:hover{box-shadow:0 6px 16px rgba(16,19,24,.25)}.btn.gh{border-color:transparent;background:none}.btn.gh:hover{background:var(--sf2)}.btn.w{width:100%}.btn.lg{padding:12px 18px}.btn:disabled{opacity:.45;pointer-events:none}
+.btn:hover .i,.mi:hover .i,.side button:hover .i{transform:translateY(-1px) scale(1.12)}.btn:hover .i-right,.btn:hover .i-down{transform:translateX(3px)}.btn:hover .i-back{transform:translateX(-3px)}.btn:hover .i-sparkles{animation:tw .6s}.btn:hover .i-truck{animation:dv .6s}.btn:hover .i-cart{animation:dv .5s}
+@keyframes tw{50%{transform:scale(1.3) rotate(18deg)}}@keyframes dv{50%{transform:translateX(4px)}}
+.i-live path,.i-live circle{animation:wv 1.8s ease-in-out infinite}.i-live path:nth-of-type(1){animation-delay:.1s}.i-live path:nth-of-type(2){animation-delay:.3s}.i-live path:nth-of-type(3){animation-delay:.3s}.i-live path:nth-of-type(4){animation-delay:.1s}@keyframes wv{50%{opacity:.3}}
+.i-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:dr .45s .1s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.mic-on .i{animation:pl 1s infinite;color:var(--live)}.i-star{transition:none}
+.btn:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
+.dot{position:absolute;top:-2px;right:-2px;background:var(--live);color:#fff;font-size:12px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px;font-weight:600}

@@ -1,0 +1,6 @@
+{
+  // Déploiement de la version web (Cloudflare Workers, fichiers statiques)
+  "name": "prodxperience-web",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist/web" }
+}
