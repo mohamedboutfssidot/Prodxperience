@@ -35,7 +35,7 @@
   const art = o => { const s = SCENES[o] || SCENES.discover; return `<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g-${o}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${s[0]}"/><stop offset="1" stop-color="${s[1]}"/></linearGradient></defs><rect width="320" height="190" fill="url(#g-${o})"/>${s[2]}<rect y="156" width="320" height="34" fill="#000" opacity=".22"/></svg>`; };
   const card = ([l, i]) => { const c = CR[l.cr]; return `<article class="vc" data-a="live" data-i="${i}" tabindex="0" role="link">
     <div class="vt">${art(l.obj)}<span class="vtag">${OBJL[l.obj] || l.obj}</span><span class="vw"><i></i>${(l.v / 1000 >= 1 ? (l.v / 1000).toFixed(1) + 'k' : l.v)} watching</span><span class="vl">LIVE</span></div>
-    <div class="vm">${av(c.c, c.n, 36)}<div><b>${esc(l.title)}</b><span>${c.n} · ${c.f}</span><em>Started ${Math.max(1, Math.round((Date.now() - l.t0) / 60000))} min ago</em></div></div></article>`; };
+    <div class="vm">${av(c.c, c.n, 36)}<div><b>${esc(l.title)}</b><span>${c.n} · ${c.f}</span><em>Started ${l.t0} min ago</em></div></div></article>`; };
   home = function () {
     if (S.q) return webHome();
     let list = LV.map((l, i) => [l, i]);
