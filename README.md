@@ -25,10 +25,10 @@ sur le même dépôt, avec les mêmes noms que ci-dessus :
 
 ## Web et mobile
 
-Le code de base est commun. La version mobile ajoute `mobile/app.css` et `mobile/app.js`,
+Le code de base est commun. Les deux versions incluent `mobile/app.css` et `mobile/app.js`,
 une coque d'application pour téléphone (écran de 860 px de large au plus) :
 barre du haut, 5 onglets (Home, Following, Shop, Cart, Me), live en plein écran,
-balayage vertical entre les lives et chat en panneau. Elle est installable (PWA).
+balayage vertical entre les lives et chat en panneau. La version mobile est en plus installable (PWA).
 Ce n'est pas une application native.
 
 ## Organisation
