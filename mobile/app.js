@@ -13,6 +13,7 @@
   setTimeout(() => splash.remove(), 1500);
   const add = (k, v) => { if (!IC[k]) IC[k] = v; };
   add('home', '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>');
+  add('share', '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>');
   add('user', '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
 
   const TITLES = { home: 'ProdXperience', livenow: '', following: 'Following', offers: 'Shop', auctions: 'Shop', launches: 'Shop', events: 'Shop', cart: 'Cart', me: 'Me', profile: 'Profile', product: 'Product', replays: 'Replays', replay: 'Replay', schedule: 'Schedule', creators: 'Hosts', creator: 'Host', hub: 'Host space', studio: 'Studio', settings: 'Settings', notifications: 'Notifications', marketplace: 'Marketplace', workspace: 'Team' };
@@ -70,7 +71,7 @@
   const live = document.createElement('button');
   live.className = 'golive';
   live.innerHTML = '• Go live';
-  live.onclick = () => go('hub');
+  live.onclick = () => openCamera();
   const bell = document.createElement('button');
   bell.className = 'mbtn2 bell';
   bell.setAttribute('aria-label', 'Notifications');
@@ -87,6 +88,7 @@
       <button data-m="chat" aria-label="Chat and lineup">${ic('msg', 24)}</button>
       <button data-m="cart" aria-label="Cart">${ic('cart', 24)}</button>
       <button data-m="poll" aria-label="Host poll">${ic('chart', 24)}</button>
+      <button data-m="share" aria-label="Share">${ic('share', 24)}</button>
       <button data-m="tools" aria-label="Tools">${ic('sliders', 24)}</button></div>`);
   }
   function sync() {
@@ -99,6 +101,12 @@
     const cur = document.querySelector(`#side [data-i="${PARENT[page] || page}"]`);
     if (cur && cur.getAttribute('aria-current') !== 'page') cur.setAttribute('aria-current', 'page');
     actions();
+    if (page === 'hub' && !document.querySelector('.camgo')) {
+      const b = document.createElement('button');
+      b.className = 'camgo'; b.textContent = 'Camera check before going live';
+      b.onclick = () => openCamera();
+      document.getElementById('app').prepend(b);
+    }
     const c = document.querySelector('#side [data-i="cart"]');
     const n = Object.values(S.cart).reduce((a, b) => a + b, 0);
     let badge = c && c.querySelector('.badge-c');
@@ -128,6 +136,7 @@
     if (m === 'close') go('home');
     if (m === 'like') p.querySelector('.ov-rail [data-a="rx"]')?.click();
     if (m === 'chat') document.body.classList.toggle('chat-open');
+    if (m === 'share') share(document.getElementById('app').querySelector('h2')?.textContent || 'ProdXperience');
     if (m === 'poll') document.body.classList.toggle('poll');
     if (m === 'tools') p.querySelector('.ytools')?.click();
     if (m === 'cart') {
@@ -149,6 +158,64 @@
     const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0;
     y0 = null;
     if (Math.abs(dy) > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) step(dy < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // Partage natif du téléphone, avec copie du lien en secours
+  async function share(title) {
+    const data = { title, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); toast('Link copied'); }
+    } catch (e) { if (e.name !== 'AbortError') toast('Sharing is not available here'); }
+  }
+
+  // Aperçu caméra réel avant un live (rien n'est diffusé ni enregistré)
+  let stream = null;
+  async function openCamera(facing = 'user') {
+    closeCamera();
+    const box = document.createElement('div');
+    box.className = 'cam';
+    box.innerHTML = '<video autoplay playsinline muted></video><p></p><nav><button data-c="flip">Flip camera</button><button data-c="studio">Open Studio</button><button data-c="close">Close</button></nav>';
+    document.body.appendChild(box);
+    box.onclick = e => {
+      const c = e.target.dataset.c;
+      if (c === 'flip') openCamera(facing === 'user' ? 'environment' : 'user');
+      if (c === 'close') closeCamera();
+      if (c === 'studio') { closeCamera(); go('studio'); }
+    };
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: false });
+      if (!box.isConnected) { s.getTracks().forEach(t => t.stop()); return; }
+      stream = s;
+      const v = box.querySelector('video');
+      v.srcObject = s;
+      v.classList.toggle('front', facing === 'user');
+      box.querySelector('p').textContent = '';
+    } catch (e) {
+      box.querySelector('p').textContent = 'Camera access was refused or is not available. Allow the camera in your browser settings, then try again.';
+    }
+  }
+  function closeCamera() {
+    stream?.getTracks().forEach(t => t.stop());
+    stream = null;
+    document.querySelector('.cam')?.remove();
+  }
+  addEventListener('hashchange', closeCamera);
+
+  // Vibration courte sur les actions d'achat et le like
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-a="add"],[data-a="bid"],[data-m="like"]')) navigator.vibrate?.(15);
+  }, true);
+
+  // Glisser vers le bas pour fermer le chat
+  let top0 = null;
+  document.addEventListener('touchstart', e => {
+    const panel = e.target.closest('#lpanel');
+    top0 = panel && panel.scrollTop === 0 ? e.touches[0].clientY : null;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (top0 !== null && e.changedTouches[0].clientY - top0 > 90) document.body.classList.remove('chat-open');
+    top0 = null;
   }, { passive: true });
 
   render();

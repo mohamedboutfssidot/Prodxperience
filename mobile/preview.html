@@ -7,7 +7,7 @@ body{display:grid;place-items:center;background:radial-gradient(60% 80% at 50% 5
 #ph::before{content:"";position:absolute;top:0;left:50%;width:96px;height:20px;margin-left:-48px;background:#0b0b0f;border-radius:0 0 14px 14px;z-index:2}
 iframe{display:block;width:100%;height:calc(100% - 20px);margin-top:20px;border:0;background:#0a0910}
 </style></head><body>
-<div id="ph"><iframe title="ProdXperience" src="./" allow="fullscreen"></iframe></div>
+<div id="ph"><iframe title="ProdXperience" src="./" allow="fullscreen; camera; web-share; clipboard-write"></iframe></div>
 <script>
 const ph = document.getElementById('ph');
 const fit = () => { ph.style.zoom = Math.min(1, (innerHeight - 24) / 862, (innerWidth - 24) / 408); };
