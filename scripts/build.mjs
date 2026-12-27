@@ -35,7 +35,7 @@ if (target === 'mobile') {
   await cp('mobile/preview.html', `${out}/preview.html`);
   const idx = `${out}/index.html`;
   await writeFile(idx, (await readFile(idx, 'utf8')).replace('<head>', `<head>
-<script>if (self === top && !location.search.includes('full') && !matchMedia('(max-width: 860px)').matches && !matchMedia('(pointer: coarse)').matches) location.replace('preview.html');</script>`));
+<script>if (self === top && !location.search.includes('full') && innerWidth > 500 && !matchMedia('(pointer: coarse)').matches) location.replace('preview.html');</script>`));
   await cp('mobile/icons', `${out}/icons`, { recursive: true });
   await cp('mobile/manifest.webmanifest', `${out}/manifest.webmanifest`);
   const file = `${out}/index.html`;

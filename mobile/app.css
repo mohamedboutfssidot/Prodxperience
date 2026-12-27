@@ -56,3 +56,16 @@ body[data-p=live] #player .ov-host{display:none}body.poll[data-p=live] #player .
 @media (max-width:360px),(max-height:700px){#app h1{font-size:19px}.story{width:58px}.hero-s .lc2v{max-height:44dvh}.acts button{width:44px;height:44px}.acts{gap:7px}body[data-p=live] #player .ov-chat{max-height:72px}#side button{font-size:10px!important}}
 /* Paysage */
 @media (orientation:landscape) and (max-height:500px){body[data-p=live] #player .ov-chat,body[data-p=live] #player .ov-host{display:none}.acts{flex-direction:row!important}}
+
+/* Style application : accueil type flux vidéo */
+.golive,.bell{display:none}
+body[data-p=home] .golive{display:block;margin-left:auto;border:0;border-radius:99px;padding:0 16px;height:38px;font:700 14px/1 var(--fd);color:#fff;background:linear-gradient(135deg,var(--ac),var(--live))}
+body[data-p=home] .bell{display:grid}body[data-p=home] header .mbtn2:not(.bell){display:none}
+body[data-p=home] header .srch{display:flex!important;order:5;flex-basis:100%;border-radius:99px}
+body[data-p=home] .srch select,body[data-p=home] #mic,body[data-p=home] #cam{display:none!important}
+.vtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px}.vtabs button{flex:none;border:0;border-radius:99px;padding:0 16px;height:38px;font:600 14px var(--fd);background:var(--sf2);color:var(--mut)}.vtabs button.on{background:var(--tx);color:var(--bg)}.vtabs small{opacity:.6}
+.vc{margin-bottom:18px;cursor:pointer}.vc:active{transform:scale(.98)}.vt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden}.vt svg{width:100%;height:100%;display:block}
+.vtag,.vw,.vl{position:absolute;color:#fff;font-size:12px;font-weight:700}.vtag{top:10px;left:10px;background:rgba(0,0,0,.6);border-radius:99px;padding:5px 11px}.vw{left:10px;bottom:10px;display:flex;align-items:center;gap:6px}.vw i{width:7px;height:7px;border-radius:50%;background:#ff2d55}.vl{right:10px;bottom:10px;background:#f4113a;border-radius:8px;padding:4px 9px}
+.vm{display:flex;gap:10px;padding-top:10px}.vm>.av{flex:none}.vm div{display:flex;flex-direction:column;gap:2px;min-width:0}.vm b{font-size:15px;line-height:1.3}.vm span:not(.av){font-size:12.5px;color:var(--mut)}.vm em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--live)}
+#side button{position:relative}#side button[aria-current=page]::before{display:block!important;content:"";position:absolute;top:-5px!important;left:18%!important;width:64%!important;height:3px!important;margin:0!important;border-radius:3px;background:var(--ac)}#side button[aria-current=page] .i{background:none!important}
+#side button[data-i="hub"]{display:flex!important}
