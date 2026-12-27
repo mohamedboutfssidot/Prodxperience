@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>ProdXperience · application</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#14121c;color:#fff;font:14px system-ui}
+nav{display:flex;gap:8px}button{font:inherit;color:#fff;background:#2a2638;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#5b3df5}
+#ph{border:10px solid #000;border-radius:46px;overflow:hidden;box-shadow:0 30px 80px #000a;background:#000}
+iframe{display:block;border:0}
+</style></head><body>
+<nav></nav><div id="ph"><iframe title="Application" src="./" allow="fullscreen"></iframe></div>
+<script>
+const sizes = { 'Petit · 360×740': [360, 740], 'Standard · 390×844': [390, 844], 'Grand · 430×932': [430, 932] };
+const nav = document.querySelector('nav'), f = document.querySelector('iframe'), ph = document.getElementById('ph');
+function set(name) {
+  const [w, h] = sizes[name];
+  f.style.width = w + 'px'; f.style.height = h + 'px';
+  ph.style.zoom = Math.min(1, (innerHeight - 90) / (h + 20));
+  [...nav.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === name));
+}
+for (const n of Object.keys(sizes)) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => set(n); nav.appendChild(b); }
+set('Standard · 390×844');
+</script></body></html>

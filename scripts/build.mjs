@@ -26,12 +26,16 @@ await cp('mobile/app.js', `${out}/app.js`);
   const page = `${out}/index.html`;
   let h = await readFile(page, 'utf8');
   if (!h.includes('name="viewport"')) h = h.replace('</head>', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>');
-  h = h.replace('</head>', '<link rel="stylesheet" href="app.css">\n</head>')
-    .replace('</body>', '<script src="app.js"></script>\n</body>');
+  h = h.replace('</body>', '<script src="app.js"></script>\n</body>');
   await writeFile(page, h);
 }
 
 if (target === 'mobile') {
+  // Sur un ordinateur, la version mobile s'affiche dans un cadre de téléphone
+  await cp('mobile/preview.html', `${out}/preview.html`);
+  const idx = `${out}/index.html`;
+  await writeFile(idx, (await readFile(idx, 'utf8')).replace('<head>', `<head>
+<script>if (self === top && !location.search.includes('full') && !matchMedia('(max-width: 860px)').matches && !matchMedia('(pointer: coarse)').matches) location.replace('preview.html');</script>`));
   await cp('mobile/icons', `${out}/icons`, { recursive: true });
   await cp('mobile/manifest.webmanifest', `${out}/manifest.webmanifest`);
   const file = `${out}/index.html`;
